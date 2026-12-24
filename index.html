@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="dggd studio is a solo indie game studio and the developer of Garden Waterways for Android.">
-  <title>dggd studio · Indie games</title>
+  <meta name="description" content="Garden Waterways is a relaxing water-routing puzzle game for Android by dggd studio.">
+  <title>Garden Waterways · dggd studio</title>
   <style>
     :root {
       color-scheme: dark;
@@ -21,125 +21,118 @@
     body { margin: 0; }
     a { color: inherit; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    img { display: block; width: 100%; }
     .wrap { width: min(100% - 3rem, 68rem); margin-inline: auto; }
     .site-header {
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
+      align-items: baseline;
       justify-content: space-between;
-      gap: .75rem 1.5rem;
-      min-height: 4.5rem;
-      border-bottom: 1px solid var(--line);
+      gap: .1rem 1.5rem;
+      padding-block: 1.1rem;
     }
-    .wordmark { font-weight: 750; letter-spacing: -.05em; text-decoration: none; }
-    .wordmark span { color: var(--accent); }
-    .site-nav { display: flex; flex-wrap: wrap; gap: .25rem clamp(.8rem, 3vw, 2rem); }
-    .site-nav a { padding-block: .55rem; }
-    .site-nav a, footer a {
-      color: var(--muted);
-      font-size: .9rem;
-      text-underline-offset: .25em;
-      text-decoration-color: transparent;
-    }
-    .site-nav a:hover, footer a:hover { color: #fff; text-decoration-color: currentColor; }
-    .intro { padding-block: clamp(2.6rem, 7vw, 5rem) clamp(2rem, 5vw, 3.25rem); }
-    h1 { margin: 0; font-size: clamp(3rem, 9.5vw, 6.4rem); line-height: .96; letter-spacing: -.09em; }
-    .intro p { margin: 1.125rem 0 0; font-size: clamp(1.05rem, 2.4vw, 1.3rem); color: var(--muted); }
+    h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; letter-spacing: -.05em; }
+    h1 span { color: var(--accent); }
+    .site-header p { margin: 0; color: var(--muted); font-size: .95rem; }
     .game {
-      display: grid;
-      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-      grid-template-areas: "details art";
       border: 1px solid var(--line);
       border-radius: 1rem;
       background: var(--panel);
       overflow: hidden;
-      scroll-margin-top: 1rem;
     }
-    .game:target { border-color: var(--accent); }
-    .game-art {
-      display: block;
-      grid-area: art;
-      width: 100%;
-      height: 100%;
-      min-height: 16rem;
-      object-fit: cover;
-      background: #174237;
-    }
-    .platform {
-      display: block;
-      color: var(--accent);
-      font-size: .77rem;
-      font-weight: 650;
-      text-transform: uppercase;
-      letter-spacing: .14em;
-    }
-    h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.35rem); line-height: 1.03; letter-spacing: -.06em; }
-    .game-body {
-      grid-area: details;
+    .hero { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+    .hero-art { order: 1; height: 100%; min-height: 25rem; object-fit: cover; background: #174237; }
+    .details {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
-      gap: .85rem;
-      padding: clamp(1.35rem, 4.5vw, 3.4rem);
+      gap: 1rem;
+      padding: clamp(1.35rem, 4vw, 3rem);
     }
-    .game-body p { margin: 0; color: var(--muted); max-width: 38ch; }
-    .game-link {
+    h2 { margin: 0; font-size: clamp(2.2rem, 4.6vw, 3.5rem); line-height: 1.03; letter-spacing: -.055em; }
+    .details p, .play p { margin: 0; color: var(--muted); max-width: 40ch; }
+    .details .status {
+      padding: .3rem .75rem;
+      border: 1px solid var(--accent);
+      border-radius: 2rem;
+      color: var(--accent);
+      font-size: .875rem;
+      font-weight: 650;
+    }
+    .details .lead { font-size: 1.125rem; }
+    .primary {
       display: inline-flex;
       align-items: center;
-      gap: .6rem;
-      min-height: 2.6rem;
-      margin-top: .5rem;
-      padding: .4rem .8rem;
-      border: 1px solid var(--line);
-      border-radius: .45rem;
-      font-size: .9rem;
-      font-weight: 650;
+      min-height: 2.9rem;
+      padding: .5rem 1.15rem;
+      border-radius: .5rem;
+      background: var(--accent);
+      color: #17200f;
+      font-weight: 700;
       text-decoration: none;
     }
-    .game-link:hover { border-color: var(--accent); }
+    .primary:hover { background: #e4f8bc; }
+    .secondary { padding-block: .4rem; color: var(--muted); text-underline-offset: .25em; }
+    .secondary:hover { color: #fff; }
+    .play {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+      align-items: center;
+      border-top: 1px solid var(--line);
+    }
+    .play img { height: auto; }
+    .play div { display: grid; gap: .8rem; padding: clamp(1.35rem, 4vw, 3rem); }
+    h3 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.12; letter-spacing: -.04em; }
     footer {
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: .35rem 1rem;
       color: var(--muted);
-      margin-top: clamp(2rem, 5vw, 3.5rem);
-      padding-block: 1.15rem 2rem;
-      border-top: 1px solid var(--line);
+      padding-block: 1.5rem 2rem;
       font-size: .9rem;
     }
+    footer a { text-underline-offset: .25em; }
 
     @media (max-width: 42rem) {
       .wrap { width: min(100% - 2rem, 68rem); }
-      .game { grid-template-columns: 1fr; grid-template-areas: "art" "details"; }
-      .game-art { height: auto; min-height: 0; aspect-ratio: 970 / 540; }
+      .site-header { padding-block: .85rem; }
+      .hero, .play { grid-template-columns: 1fr; }
+      .hero-art { order: 0; height: auto; min-height: 0; aspect-ratio: 970 / 540; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="site-header">
-      <a class="wordmark" href="./index.html">dggd <span>studio</span></a>
-      <nav class="site-nav" aria-label="Studio">
-        <a href="#mobile">Garden Waterways</a>
-      </nav>
+      <h1>dggd <span>studio</span></h1>
+      <p>Solo indie developer making mobile games</p>
     </header>
 
     <main>
-      <div class="intro">
-        <h1>dggd studio</h1>
-        <p>I’m a solo indie game developer making games for mobile.</p>
-      </div>
-
-      <section class="game" id="mobile" aria-labelledby="garden-waterways">
-        <div class="game-body">
-          <span class="platform">Android</span>
-          <h2 id="garden-waterways">Garden Waterways</h2>
-          <p>Guide water through clever puzzles to bring a village’s gardens to life.</p>
-          <a class="game-link" href="./garden-waterways/privacy/index.html">Privacy policy <span aria-hidden="true">→</span></a>
+      <article class="game" aria-labelledby="garden-waterways">
+        <div class="hero">
+          <img class="hero-art" src="./assets/garden-waterways.jpg" width="970" height="540" alt="Water flowing through stone channels in a sunlit village.">
+          <div class="details">
+            <!-- When the listing is public, replace the status line with:
+                 <a class="primary" href="https://play.google.com/store/apps/details?id=com.waterflo.game">View on Google Play</a> -->
+            <p class="status">Android · In testing</p>
+            <h2 id="garden-waterways">Garden Waterways</h2>
+            <p class="lead">Guide water through clever puzzles to bring a village’s gardens to life.</p>
+            <a class="secondary" href="./garden-waterways/privacy/index.html">Privacy policy</a>
+          </div>
         </div>
-        <img class="game-art" src="./assets/garden-waterways.jpg" width="970" height="540" alt="Water flowing through stone channels in a sunlit village.">
-      </section>
+
+        <section class="play" aria-labelledby="how-it-plays">
+          <img src="./assets/garden-waterways-puzzle.jpg" width="974" height="960" alt="A puzzle in play. Two brass splitters share water between canals, and four gardens have turned green.">
+          <div>
+            <h3 id="how-it-plays">Plan the route, then release the water</h3>
+            <p>Decide how much water each canal gets, block the routes you don’t need, and see which gardens grow.</p>
+            <p>40 puzzles across seven regions, with coins to spend on decorating your own village.</p>
+          </div>
+        </section>
+      </article>
     </main>
 
     <footer>
