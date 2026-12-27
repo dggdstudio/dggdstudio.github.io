@@ -3,8 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Garden Waterways is a relaxing water-routing puzzle game for Android by dggd studio.">
-  <title>Garden Waterways · dggd studio</title>
+  <meta name="description" content="Play the free Violet Fog demo in your browser, a spooky tower defense game about light, and see Garden Waterways, a water puzzle game for Android. By dggd studio.">
+  <title>dggd studio · Violet Fog demo and Garden Waterways</title>
+  <link rel="canonical" href="https://dggdstudio.github.io/">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="dggd studio">
+  <meta property="og:url" content="https://dggdstudio.github.io/">
+  <meta property="og:title" content="dggd studio · Violet Fog demo and Garden Waterways">
+  <meta property="og:description" content="Play the free Violet Fog demo in your browser, a spooky tower defense game about light, and see Garden Waterways, a water puzzle game for Android. By dggd studio.">
+  <meta property="og:image" content="https://dggdstudio.github.io/assets/violet-fog.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="A hooded monk with a torch in a foggy churchyard, facing a ghost and a skeleton archer.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://dggdstudio.github.io/#studio",
+        "name": "dggd studio",
+        "url": "https://dggdstudio.github.io/",
+        "logo": "https://dggdstudio.github.io/assets/favicon.png",
+        "sameAs": ["https://dggd-studio.itch.io/"]
+      },
+      {
+        "@type": "WebSite",
+        "name": "dggd studio",
+        "url": "https://dggdstudio.github.io/",
+        "publisher": { "@id": "https://dggdstudio.github.io/#studio" }
+      },
+      {
+        "@type": "VideoGame",
+        "name": "Violet Fog",
+        "description": "A tower defense game about light. The church only shoots what you light up. Free browser demo.",
+        "url": "https://dggd-studio.itch.io/violet-fog",
+        "image": "https://dggdstudio.github.io/assets/violet-fog.jpg",
+        "genre": ["Action", "Tower defense"],
+        "gamePlatform": "Web browser",
+        "inLanguage": ["en", "bg"],
+        "author": { "@id": "https://dggdstudio.github.io/#studio" }
+      },
+      {
+        "@type": "VideoGame",
+        "name": "Garden Waterways",
+        "description": "A water-routing puzzle game for Android, currently in testing.",
+        "url": "https://dggdstudio.github.io/#garden-waterways",
+        "image": "https://dggdstudio.github.io/assets/garden-waterways.jpg",
+        "genre": "Puzzle",
+        "gamePlatform": "Android",
+        "author": { "@id": "https://dggdstudio.github.io/#studio" }
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       color-scheme: dark;
@@ -14,7 +68,7 @@
       --panel: #1c1f1d;
       --line: #383d38;
       --muted: #bec4ba;
-      --accent: #d3ef9b;
+      --accent: #c8fcd7;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -26,13 +80,13 @@
     .site-header {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: .1rem 1.5rem;
+      gap: .6rem 1.5rem;
       padding-block: 1.1rem;
     }
-    h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; letter-spacing: -.05em; }
-    h1 span { color: var(--accent); }
+    h1 { margin: 0; }
+    h1 img { width: 8.5rem; height: auto; }
     .site-header p { margin: 0; color: var(--muted); font-size: .95rem; }
     .game {
       border: 1px solid var(--line);
@@ -40,8 +94,10 @@
       background: var(--panel);
       overflow: hidden;
     }
+    .game + .game { margin-top: 1.5rem; }
     .hero { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
     .hero-art { order: 1; height: 100%; min-height: 25rem; object-fit: cover; background: #174237; }
+    .hero-art.violet { min-height: 22.5rem; object-position: 25% 50%; background: #1d1230; }
     .details {
       display: flex;
       flex-direction: column;
@@ -72,7 +128,7 @@
       font-weight: 700;
       text-decoration: none;
     }
-    .primary:hover { background: #e4f8bc; }
+    .primary:hover { background: #e3fdea; }
     .secondary { padding-block: .4rem; color: var(--muted); text-underline-offset: .25em; }
     .secondary:hover { color: #fff; }
     .play {
@@ -81,7 +137,7 @@
       align-items: center;
       border-top: 1px solid var(--line);
     }
-    .play img { height: auto; }
+    .play img { height: 100%; object-fit: cover; }
     .play div { display: grid; gap: .8rem; padding: clamp(1.35rem, 4vw, 3rem); }
     h3 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.12; letter-spacing: -.04em; }
     footer {
@@ -99,18 +155,41 @@
       .wrap { width: min(100% - 2rem, 68rem); }
       .site-header { padding-block: .85rem; }
       .hero, .play { grid-template-columns: 1fr; }
+      .play img { height: auto; }
       .hero-art { order: 0; height: auto; min-height: 0; aspect-ratio: 970 / 540; }
+      .hero-art.violet { min-height: 0; aspect-ratio: 1024 / 500; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="site-header">
-      <h1>dggd <span>studio</span></h1>
+      <h1><img src="./assets/dggd-studio-logo.png" width="480" height="283" alt="dggd studio"></h1>
       <p>Solo indie developer making mobile games</p>
     </header>
 
     <main>
+      <article class="game" aria-labelledby="violet-fog">
+        <div class="hero">
+          <img class="hero-art violet" src="./assets/violet-fog.jpg" width="1024" height="500" alt="A hooded monk with a torch runs through a foggy churchyard, between a ghost, a skeleton archer and a glowing church.">
+          <div class="details">
+            <p class="status">Demo · Free in your browser</p>
+            <h2 id="violet-fog">Violet Fog</h2>
+            <p class="lead">A tower defense game about light. Carry the torch, because the church only shoots what you light up.</p>
+            <a class="primary" href="https://dggd-studio.itch.io/violet-fog">Play the free demo</a>
+          </div>
+        </div>
+
+        <section class="play" aria-labelledby="violet-fog-plays">
+          <img src="./assets/violet-fog-night.jpg" width="1100" height="991" loading="lazy" alt="A night in play. The church and three candles light parts of a dark churchyard, and pairs of eyes wait in the fog.">
+          <div>
+            <h3 id="violet-fog-plays">All you can see is their eyes</h3>
+            <p>Walk closer with your torch, light them up, and let the church do the rest. When they come from two sides at once, leave a candle where you can’t be.</p>
+            <p>The demo has five nights and more than 30 upgrades, which you keep even when you lose. The full game is in development for Android.</p>
+          </div>
+        </section>
+      </article>
+
       <article class="game" aria-labelledby="garden-waterways">
         <div class="hero">
           <img class="hero-art" src="./assets/garden-waterways.jpg" width="970" height="540" alt="Water flowing through stone channels in a sunlit village.">
